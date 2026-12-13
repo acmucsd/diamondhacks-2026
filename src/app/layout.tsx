@@ -8,7 +8,7 @@ import { Analytics } from '@vercel/analytics/next';
 
 const londrinaSolid = Londrina_Solid({
   subsets: ['latin'],
-  weight: ["100", "300", "400", "900"],
+  weight: ['100', '300', '400', '900'],
 });
 
 const akshar = Akshar({
@@ -24,7 +24,7 @@ const inter = Inter({
 const lovedByTheKing = Loved_by_the_King({
   subsets: ['latin'],
   variable: '--font-loved-by-the-king',
-  weight: ["400"],
+  weight: ['400'],
 });
 
 // const jainiPurva = localFont({
@@ -44,7 +44,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="theme-color" content="#151625" />
       </head>
-      <body className={`${londrinaSolid.className} ${akshar.variable} ${inter.variable} ${lovedByTheKing.variable}`}>
+      <body
+        className={`${londrinaSolid.className} ${akshar.variable} ${inter.variable} ${lovedByTheKing.variable}`}
+      >
         <Navbar />
         {children}
         <Footer />
