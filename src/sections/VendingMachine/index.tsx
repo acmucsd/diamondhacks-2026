@@ -174,6 +174,7 @@ const VendingMachine = () => {
             );
           })}
         </div>
+        <h3 className={styles.teaserText}>Stay tuned for the tracks!</h3>
       </div>
     </section>
   );
