@@ -6,9 +6,20 @@
 }
 
 .vendingMachine {
+  --side-padding: 4rem;
+
+  @media screen and (max-width: 600px) {
+    --side-padding: 2rem;
+  }
+
+  @media screen and (max-width: 400px) {
+    --side-padding: 1rem;
+  }
+
   position: relative;
   display: flex;
   height: 70rem;
+  zoom: min(1, calc((100vw - var(--side-padding)) / 45.2rem));
 }
 
 .machineAsset {
