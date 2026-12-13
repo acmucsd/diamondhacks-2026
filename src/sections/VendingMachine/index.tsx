@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import styles from './style.module.scss';
 import Machine from '/public/assets/vending-machine.svg';
 import BlueBox from '/public/assets/blue-box.svg';
@@ -34,15 +35,39 @@ const boxes = [
   },
 ] as const;
 
+type Photo = {
+  id: string;
+  src: string;
+};
+
+type PhotoGroup = {
+  id: string;
+  photos: Photo[];
+};
+
+const photos: Photo[] = [
+  { id: 'hackathon1', src: '/assets/hackathon1.png' },
+  { id: 'hackathon2', src: '/assets/hackathon2.png' },
+  { id: 'hackathon3', src: '/assets/hackathon3.png' },
+  { id: 'hackathon4', src: '/assets/hackathon4.png' },
+];
+
+const initialPhotoGroups: PhotoGroup[] = photos.slice(0, 3).map((photo, index) => ({
+  id: `group-${photo.id}`,
+  photos: [...photos.slice(index), ...photos.slice(0, index)],
+}));
+
 const VendingMachine = () => {
   const [hoveredBox, setHoveredBox] = useState<number | null>(null);
   const [infoBox, setInfoBox] = useState(0);
+  const [photoGroups, setPhotoGroups] = useState(initialPhotoGroups);
+  const [dispensingGroupId, setDispensingGroupId] = useState<string | null>(null);
 
   return (
     <section className={styles.container}>
       <div className={styles.vendingMachine}>
         <h2 className={styles.header}>Hack Mart</h2>
-        <Machine />
+        <Machine className={styles.machineAsset} aria-hidden="true" />
         <div className={styles.blindBoxContainer}>
           <h3 className={styles.blindBoxHeader}>Our Impact</h3>
           <div className={styles.blindBoxes}>
@@ -78,9 +103,76 @@ const VendingMachine = () => {
           </div>
         </div>
         <div className={styles.statsContainer}>
-            <p>Over the years we&apos;ve had...</p>
-            <p className={styles.stat} data-box={boxes[infoBox].name}>{boxes[infoBox].stat}</p>
-            <p className={styles.statUnit}>{boxes[infoBox].statUnit}</p>
+          <p>Over the years we&apos;ve had...</p>
+          <p className={styles.stat} data-box={boxes[infoBox].name}>
+            {boxes[infoBox].stat}
+          </p>
+          <p className={styles.statUnit}>{boxes[infoBox].statUnit}</p>
+        </div>
+        <div className={styles.photoRack} role="group" aria-label="Hackathon photos">
+          {photoGroups.map(group => {
+            const photo = group.photos[0];
+            const isDispensing = group.id === dispensingGroupId;
+
+            if (!photo) {
+              return null;
+            }
+
+            return (
+              <div key={group.id} className={styles.photoGroup}>
+                {group.photos.slice(1, 4).map((layerPhoto, index) => (
+                  <span
+                    key={layerPhoto.id}
+                    className={`${styles.photoFrame} ${styles.photoLayer}`}
+                    data-layer={index + 1}
+                    data-advancing={isDispensing}
+                    aria-hidden="true"
+                  >
+                    <Image
+                      src={layerPhoto.src}
+                      alt=""
+                      fill
+                    />
+                  </span>
+                ))}
+                <button
+                  type="button"
+                  className={styles.photo}
+                  data-dispensing={isDispensing}
+                  disabled={dispensingGroupId !== null}
+                  aria-label={`Dispense ${photo.id.replace('hackathon', 'hackathon photo ')}`}
+                  onClick={() => setDispensingGroupId(group.id)}
+                  onAnimationEnd={event => {
+                    if (event.target !== event.currentTarget || !isDispensing) {
+                      return;
+                    }
+
+                    setPhotoGroups(current =>
+                      current.map(item => {
+                        if (item.id !== group.id) {
+                          return item;
+                        }
+
+                        const dispensedPhoto = item.photos[0];
+                        return dispensedPhoto
+                          ? { ...item, photos: [...item.photos.slice(1), dispensedPhoto] }
+                          : item;
+                      })
+                    );
+                    setDispensingGroupId(null);
+                  }}
+                >
+                  <span className={styles.photoFrame}>
+                    <Image
+                      src={photo.src}
+                      alt={`Hackathon photo ${photo.id.replace('hackathon', '')}`}
+                      fill
+                    />
+                  </span>
+                </button>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
