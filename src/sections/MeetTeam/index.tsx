@@ -297,7 +297,7 @@ const MeetTeam = () => {
 
   if (isLoading) {
     return (
-      <div className={styles.loading} role="status">
+      <div className={styles.loading} id="team" role="status">
         <span className={styles.spinner} aria-hidden="true" />
         <span>Loading team members...</span>
       </div>
@@ -306,7 +306,7 @@ const MeetTeam = () => {
 
   if (loadError) {
     return (
-      <div className={styles.loadError} role="alert">
+      <div className={styles.loadError} id="team" role="alert">
         Unable to load team members.
       </div>
     );
