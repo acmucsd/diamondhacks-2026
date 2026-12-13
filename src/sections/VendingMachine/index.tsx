@@ -128,11 +128,7 @@ const VendingMachine = () => {
                     data-advancing={isDispensing}
                     aria-hidden="true"
                   >
-                    <Image
-                      src={layerPhoto.src}
-                      alt=""
-                      fill
-                    />
+                    <Image src={layerPhoto.src} alt="" fill />
                   </span>
                 ))}
                 <button
