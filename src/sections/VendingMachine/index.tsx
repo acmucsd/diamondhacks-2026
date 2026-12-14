@@ -61,18 +61,13 @@ const VendingMachine = () => {
   const [hoveredBox, setHoveredBox] = useState<number | null>(null);
   const [infoBox, setInfoBox] = useState(0);
   const [photoGroups, setPhotoGroups] = useState(initialPhotoGroups);
-  const [dispensingGroupIds, setDispensingGroupIds] = useState<Set<string>>(
-    new Set()
-  );
+  const [dispensingGroupIds, setDispensingGroupIds] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     const timeoutId = window.setTimeout(
       () => {
-        const availableGroups = photoGroups.filter(
-          group => !dispensingGroupIds.has(group.id)
-        );
-        const nextGroup =
-          availableGroups[Math.floor(Math.random() * availableGroups.length)];
+        const availableGroups = photoGroups.filter(group => !dispensingGroupIds.has(group.id));
+        const nextGroup = availableGroups[Math.floor(Math.random() * availableGroups.length)];
 
         if (nextGroup) {
           setDispensingGroupIds(current => new Set(current).add(nextGroup.id));
