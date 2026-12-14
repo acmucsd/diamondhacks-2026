@@ -1,6 +1,13 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef, useLayoutEffect } from 'react';
+import {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  useLayoutEffect,
+  type TouchEvent as ReactTouchEvent,
+} from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import styles from './style.module.scss';
@@ -35,8 +42,8 @@ const MeetTeam = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState<FilterOption>('view all');
-  // start from -2 to make index 0 the front-and-center (third) card
-  const [activeIndex, setActiveIndex] = useState(-2);
+  const [isCompactCarousel, setIsCompactCarousel] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [exitingCard, setExitingCard] = useState<{
     member: BoardMember;
     bounds: { left: number; top: number; width: number };
@@ -44,6 +51,17 @@ const MeetTeam = () => {
   const cardRefs = useRef(new Map<string, HTMLDivElement>());
   const previousCardPositions = useRef<Map<string, DOMRect> | null>(null);
   const exitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 1350px)');
+    const updateCarouselSize = () => setIsCompactCarousel(mediaQuery.matches);
+
+    updateCarouselSize();
+    mediaQuery.addEventListener('change', updateCarouselSize);
+
+    return () => mediaQuery.removeEventListener('change', updateCarouselSize);
+  }, []);
 
   useEffect(() => {
     async function fetchBoard() {
@@ -71,7 +89,7 @@ const MeetTeam = () => {
   }, []);
 
   useEffect(() => {
-    setActiveIndex(-2);
+    setActiveIndex(0);
     previousCardPositions.current = null;
     setExitingCard(null);
     if (exitTimer.current) {
@@ -115,21 +133,22 @@ const MeetTeam = () => {
     return board.filter(member => member.subteam === selectedFilter);
   }, [board, selectedFilter]);
 
+  const visibleCardCount = Math.min(filteredBoard.length, isCompactCarousel ? 3 : 5);
+  const activeCardIndex = Math.floor(visibleCardCount / 2);
+
   const visibleBoard = useMemo(() => {
     if (!filteredBoard.length) {
       return [];
     }
 
-    const count = Math.min(filteredBoard.length, 5);
-    const startIndex = (activeIndex + filteredBoard.length) % filteredBoard.length;
+    const startIndex =
+      (activeIndex - activeCardIndex + filteredBoard.length) % filteredBoard.length;
 
     return Array.from(
-      { length: count },
+      { length: visibleCardCount },
       (_, index) => filteredBoard[(startIndex + index) % filteredBoard.length]
     );
-  }, [filteredBoard, activeIndex]);
-
-  const activeCardIndex = Math.floor(visibleBoard.length / 2);
+  }, [filteredBoard, activeIndex, activeCardIndex, visibleCardCount]);
 
   useLayoutEffect(() => {
     const cards = cardRefs.current;
@@ -234,9 +253,51 @@ const MeetTeam = () => {
     setActiveIndex(prev => (prev + 1) % filteredBoard.length);
   };
 
+  const handleTouchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
+    if (
+      event.touches.length !== 1 ||
+      (event.target instanceof Element && event.target.closest('button'))
+    ) {
+      touchStart.current = null;
+      return;
+    }
+
+    touchStart.current = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+    };
+  };
+
+  const handleTouchEnd = (event: ReactTouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+
+    if (!start) {
+      return;
+    }
+
+    const touch = event.changedTouches[0];
+    if (!touch) {
+      return;
+    }
+
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+      return;
+    }
+
+    if (deltaX < 0) {
+      handleNext();
+    } else {
+      handlePrev();
+    }
+  };
+
   if (isLoading) {
     return (
-      <div className={styles.loading} role="status">
+      <div className={styles.loading} id="team" role="status">
         <span className={styles.spinner} aria-hidden="true" />
         <span>Loading team members...</span>
       </div>
@@ -245,14 +306,14 @@ const MeetTeam = () => {
 
   if (loadError) {
     return (
-      <div className={styles.loadError} role="alert">
+      <div className={styles.loadError} id="team" role="alert">
         Unable to load team members.
       </div>
     );
   }
 
   return (
-    <section className={styles.container}>
+    <section className={styles.container} id="team">
       <h2 className={styles.header}>Meet the Team</h2>
 
       <div className={styles.filters} role="tablist" aria-label="Team filters">
@@ -275,7 +336,14 @@ const MeetTeam = () => {
           <HeartArrow />
         </div>
 
-        <div className={styles.carousel}>
+        <div
+          className={styles.carousel}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={() => {
+            touchStart.current = null;
+          }}
+        >
           <button
             type="button"
             className={styles.navButton}

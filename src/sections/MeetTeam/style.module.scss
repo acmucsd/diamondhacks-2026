@@ -6,7 +6,12 @@
   justify-content: center;
   align-items: center;
   gap: 1.5rem;
-  padding: 16rem 0 8rem;
+  width: calc(100% + #{vars.$side-padding * 2});
+  margin-top: 12rem;
+  margin-inline: #{vars.$side-padding * -1};
+  padding-top: 4rem;
+  padding-bottom: 8rem;
+  overflow-x: clip;
 }
 
 .loading,
@@ -16,9 +21,10 @@
   align-items: center;
   gap: 1rem;
   min-height: 410px;
-  padding: 4rem 1rem;
+  margin-top: 8rem;
+  padding: 8rem 1rem;
   color: vars.$white;
-  font-size: 1.25rem;
+  font-size: 2rem;
 }
 
 .spinner {
@@ -62,7 +68,7 @@
   font-size: 1.4rem;
   font-weight: 400;
   padding: 0.5rem 0;
-  min-width: 10rem;
+  width: 10rem;
   cursor: pointer;
 }
 
@@ -80,7 +86,6 @@
   left: 3rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
   font-family: var(--font-loved-by-the-king);
   font-size: 2.5rem;
 
@@ -105,6 +110,7 @@
   gap: 1.5rem;
   min-height: 410px;
   margin-top: 2rem;
+  touch-action: pan-y;
 }
 
 .cards {
@@ -120,9 +126,7 @@
   flex-direction: column;
   align-items: center;
   width: 190px;
-  transition:
-    width 450ms ease,
-    min-width 450ms ease;
+  transition: width 450ms ease;
 }
 
 .memberCardActive {
@@ -143,6 +147,8 @@
   transition:
     height 450ms ease,
     border-color 450ms ease;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .memberCardActive .imageFrame {
@@ -172,6 +178,7 @@
   inset: 0;
   background: rgba(24, 25, 32, 0.48);
   transition: opacity 450ms ease;
+  pointer-events: none;
 }
 
 .memberCardActive .imageOverlay {
@@ -294,24 +301,38 @@
   }
 }
 
+@media (max-width: 1350px) {
+  .sideNote {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
-  .carousel {
-    gap: 0.75rem;
+  .container {
+    margin-top: 8rem;
+    padding-bottom: 4rem;
   }
 
-  .cards {
-    gap: 0.85rem;
-    min-height: 20rem;
+  .loading,
+  .loadError {
+    margin-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .header {
+    font-size: 5rem;
+  }
+
+  .carousel {
+    min-height: 350px;
   }
 
   .memberCard {
     width: 150px;
-    min-width: 150px;
   }
 
   .memberCardActive {
     width: 230px;
-    min-width: 230px;
   }
 
   .imageFrame {
@@ -321,12 +342,51 @@
   .memberCardActive .imageFrame {
     height: 300px;
   }
+
+  .name {
+    top: 14rem;
+  }
+
+  .memberCardActive .name {
+    top: 20rem;
+  }
+
+  .titleTag {
+    right: -28%;
+
+    .title {
+      width: 7rem;
+      font-size: 1.2rem;
+    }
+
+    .tag {
+      left: -6.5rem;
+      width: 12rem;
+    }
+  }
 }
 
-@media (max-width: 640px) {
+@media (max-width: vars.$breakpoint-md) {
   .container {
-    padding-top: 4rem;
-    padding-bottom: 4.5rem;
+    width: calc(100% + #{vars.$side-padding-mobile * 2});
+    margin-inline: #{vars.$side-padding-mobile * -1};
+  }
+}
+
+@media (max-width: 740px) {
+  .container {
+    margin-top: 6rem;
+    padding-bottom: 0;
+  }
+
+  .loading,
+  .loadError {
+    margin-top: 2rem;
+    padding-bottom: 0;
+  }
+
+  .header {
+    font-size: 3rem;
   }
 
   .filters {
@@ -334,28 +394,26 @@
   }
 
   .filter {
-    min-width: unset;
-    width: 100%;
-    max-width: 16rem;
-    padding-inline: 1rem;
+    width: 9rem;
+    font-size: 1.2rem;
   }
 
   .carousel {
-    width: 100%;
+    min-height: 320px;
+    gap: 1rem;
+    margin-top: 0;
   }
 
   .cards {
-    gap: 0.5rem;
+    gap: 1.5rem;
   }
 
   .memberCard {
     width: 110px;
-    min-width: 110px;
   }
 
   .memberCardActive {
     width: 180px;
-    min-width: 180px;
   }
 
   .imageFrame {
@@ -367,14 +425,84 @@
     height: 240px;
   }
 
+  .name {
+    top: 9.8rem;
+    font-size: 1.5rem;
+  }
+
+  .memberCardActive .name {
+    top: 15.5rem;
+  }
+
   .titleTag {
-    right: -0.25rem;
-    min-width: 7.5rem;
-    font-size: 0.7rem;
-    padding: 0.5rem 0.55rem;
+    right: -30%;
+
+    .title {
+      width: 6rem;
+      font-size: 1rem;
+    }
+
+    .tag {
+      left: -5.6rem;
+      width: 10rem;
+    }
+  }
+}
+
+@media screen and (max-width: 550px) {
+  .header {
+    font-size: 2.5rem;
+  }
+
+  .filter {
+    border-width: 3px;
+    border-radius: 0.4rem;
+    padding: 0.3rem 0;
+    width: 7.5rem;
+    font-size: 1rem;
   }
 
   .navButton {
-    padding-inline: 0.1rem;
+    display: none;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .loading,
+  .loadError {
+    font-size: 1.25rem;
+  }
+
+  .carousel {
+    min-height: 300px;
+  }
+
+  .titleTag {
+    right: -8%;
+
+    .title {
+      width: 4rem;
+      font-size: 0.6rem;
+    }
+
+    .tag {
+      left: -3.3rem;
+      width: 6rem;
+    }
+  }
+}
+
+@media screen and (max-width: 456px) {
+  .filters {
+    gap: 0.4rem;
+  }
+
+  .filter {
+    width: 6rem;
+    font-size: 0.9rem;
+  }
+
+  .name {
+    color: transparent;
   }
 }
