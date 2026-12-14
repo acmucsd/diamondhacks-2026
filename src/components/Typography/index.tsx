@@ -56,7 +56,7 @@ const v2StandardHeights: Record<V2StandardStyle, Record<V2Size, string>> = {
   },
   body: {
     large: '1.5rem',
-    medium: '1.2',
+    medium: 'clamp(1.5rem, 2.76vw, 2.613rem)',
     small: '1.125rem',
   },
 };
@@ -68,7 +68,7 @@ const v2StandardSpacings: Partial<Record<V2StandardStyle, Partial<Record<V2Size,
   },
   body: {
     large: '0.03125rem',
-    medium: '0',
+    medium: '0rem',
     small: '0.025rem',
   },
 };
