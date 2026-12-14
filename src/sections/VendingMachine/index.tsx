@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import styles from './style.module.scss';
 import Machine from '/public/assets/vending-machine.svg';
@@ -61,7 +61,28 @@ const VendingMachine = () => {
   const [hoveredBox, setHoveredBox] = useState<number | null>(null);
   const [infoBox, setInfoBox] = useState(0);
   const [photoGroups, setPhotoGroups] = useState(initialPhotoGroups);
-  const [dispensingGroupId, setDispensingGroupId] = useState<string | null>(null);
+  const [dispensingGroupIds, setDispensingGroupIds] = useState<Set<string>>(
+    new Set()
+  );
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(
+      () => {
+        const availableGroups = photoGroups.filter(
+          group => !dispensingGroupIds.has(group.id)
+        );
+        const nextGroup =
+          availableGroups[Math.floor(Math.random() * availableGroups.length)];
+
+        if (nextGroup) {
+          setDispensingGroupIds(current => new Set(current).add(nextGroup.id));
+        }
+      },
+      3000 + Math.random() * 3000
+    );
+
+    return () => window.clearTimeout(timeoutId);
+  }, [dispensingGroupIds, photoGroups]);
 
   return (
     <section className={styles.container}>
@@ -112,7 +133,7 @@ const VendingMachine = () => {
         <div className={styles.photoRack} role="group" aria-label="Hackathon photos">
           {photoGroups.map(group => {
             const photo = group.photos[0];
-            const isDispensing = group.id === dispensingGroupId;
+            const isDispensing = dispensingGroupIds.has(group.id);
 
             if (!photo) {
               return null;
@@ -135,9 +156,14 @@ const VendingMachine = () => {
                   type="button"
                   className={styles.photo}
                   data-dispensing={isDispensing}
-                  disabled={dispensingGroupId !== null}
                   aria-label={`Dispense ${photo.id.replace('hackathon', 'hackathon photo ')}`}
-                  onClick={() => setDispensingGroupId(group.id)}
+                  onClick={() => {
+                    if (isDispensing) {
+                      return;
+                    }
+
+                    setDispensingGroupIds(current => new Set(current).add(group.id));
+                  }}
                   onAnimationEnd={event => {
                     if (event.target !== event.currentTarget || !isDispensing) {
                       return;
@@ -155,7 +181,11 @@ const VendingMachine = () => {
                           : item;
                       })
                     );
-                    setDispensingGroupId(null);
+                    setDispensingGroupIds(current => {
+                      const next = new Set(current);
+                      next.delete(group.id);
+                      return next;
+                    });
                   }}
                 >
                   <span className={styles.photoFrame}>
