@@ -46,7 +46,13 @@ const Hero = () => {
 
   return (
     <section className={styles.container}>
-      <img src="/assets/graph-paper.svg" alt="" className={styles.graphPaper} />
+      <img
+        src="/assets/graph-paper.svg"
+        alt=""
+        width={1920}
+        height={1080}
+        className={styles.graphPaper}
+      />
       {revealImages.map(({ src, alt, className, delay }) => (
         <img
           key={className}
