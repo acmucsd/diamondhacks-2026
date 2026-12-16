@@ -18,16 +18,30 @@ const Hero = () => {
   const revealed = phase === 'revealed';
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setPhase('tearing');
+    const root = document.documentElement;
+    const previousRestoration = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    root.style.overflow = 'hidden';
+
+    const unlock = () => {
+      root.style.overflow = '';
+      history.scrollRestoration = previousRestoration;
+    };
+
+    const timers = [
+      setTimeout(() => setPhase('tearing'), 500),
+      setTimeout(() => setPhase('opening'), 1400),
       setTimeout(() => {
-        setPhase('opening');
-        setTimeout(() => {
-          setPhase('revealed');
-        }, 500);
-      }, 900);
-    }, 500);
-    return () => clearTimeout(timer);
+        setPhase('revealed');
+        unlock();
+      }, 1900),
+    ];
+
+    return () => {
+      timers.forEach(clearTimeout);
+      unlock();
+    };
   }, []);
 
   return (
