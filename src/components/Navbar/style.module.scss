@@ -1,9 +1,7 @@
 @use '../../styles/vars.scss' as vars;
-@import url('https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@100;300;400;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Akshar:wght@300..700&display=swap');
 
 .container {
-  font-family: "Londrina Solid";
+  font-family: var(--font-londrina);
   display: flex;
   flex-direction: row;
   flex-shrink: 0;
@@ -64,7 +62,7 @@
   padding: 0.5rem 0.8rem 0.1rem 0.1rem;
   color: vars.$white;
   background-color: #D1001F;
-  font-family: "Akshar";
+  font-family: var(--font-akshar);
 
   .diamond {
     font-size: 1.75rem;
@@ -160,7 +158,8 @@
   align-items: stretch;
   justify-content: center;
   background-color: vars.$white;
-  font-family: "Londrina Solid"; // match the desktop navbar (the drawer renders outside .container)
+  // match the desktop navbar (the drawer renders outside .container)
+  font-family: var(--font-londrina);
 
   .link {
     padding: 0.75rem 0;
