@@ -9,6 +9,7 @@ import { Analytics } from '@vercel/analytics/next';
 const londrinaSolid = Londrina_Solid({
   subsets: ['latin'],
   weight: ['100', '300', '400', '900'],
+  variable: '--font-londrina', // lets stylesheets use var(--font-londrina)
 });
 
 const akshar = Akshar({
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" content="#151625" />
       </head>
       <body
-        className={`${londrinaSolid.className} ${akshar.variable} ${inter.variable} ${lovedByTheKing.variable}`}
+        className={`${londrinaSolid.className} ${londrinaSolid.variable} ${akshar.variable} ${inter.variable} ${lovedByTheKing.variable}`}
       >
         <Navbar />
         {children}
