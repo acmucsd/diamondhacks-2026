@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './style.module.scss';
 
 const revealImages = [
@@ -11,6 +11,7 @@ const revealImages = [
 ];
 
 const Hero = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<'initial' | 'tearing' | 'opening' | 'revealed'>('initial');
 
   const started = phase !== 'initial';
@@ -29,23 +30,33 @@ const Hero = () => {
       history.scrollRestoration = previousRestoration;
     };
 
-    const timers = [
-      setTimeout(() => setPhase('tearing'), 500),
-      setTimeout(() => setPhase('opening'), 1400),
-      setTimeout(() => {
-        setPhase('revealed');
-        unlock();
-      }, 1900),
-    ];
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+
+    const images = Array.from(sectionRef.current?.querySelectorAll('img') ?? []);
+    const imagesReady = images.map(img => img.decode().catch(() => undefined));
+
+    Promise.all([...imagesReady, document.fonts.ready]).then(() => {
+      if (cancelled) return;
+      timers.push(
+        setTimeout(() => setPhase('tearing'), 500),
+        setTimeout(() => setPhase('opening'), 1400),
+        setTimeout(() => {
+          setPhase('revealed');
+          unlock();
+        }, 1900),
+      );
+    });
 
     return () => {
+      cancelled = true;
       timers.forEach(clearTimeout);
       unlock();
     };
   }, []);
 
   return (
-    <section className={styles.container}>
+    <section className={styles.container} ref={sectionRef}>
       <img
         src="/assets/graph-paper.svg"
         alt=""
