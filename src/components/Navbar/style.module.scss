@@ -113,6 +113,13 @@
   text-decoration: none;
   color: vars.$black;
   font-size: 1.75rem;
+  transition: transform 0.15s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: scale(1.08);
+    }
+  }
 
   @media screen and (max-width: vars.$breakpoint-navbar) {
     text-align: center;
@@ -206,6 +213,13 @@
     outline: none;
     border: none;
     padding: 0px;
+    transition: transform 0.15s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        transform: scale(1.08);
+      }
+    }
   }
 
   .yearOptions {
@@ -217,7 +231,7 @@
     font: inherit;
     background-color: vars.$white;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     font-weight: 300;
 
     .yearItem {
