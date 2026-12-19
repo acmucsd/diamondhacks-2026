@@ -21,6 +21,10 @@
   overflow: hidden;
   cursor: pointer;
   isolation: isolate;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
 
   @media screen and (max-width: vars.$breakpoint-sm) {
     min-width: 80px;
@@ -39,5 +43,13 @@
     opacity: 0.6;
     z-index: -1;
     pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: #ffd933;
+      transform: rotate(-1deg) scale(1.04);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
   }
 }
