@@ -219,6 +219,11 @@
   &[data-dispensing='true'] {
     animation: dispense 2s linear forwards;
     pointer-events: none;
+
+    // the shadow fades as the photo slides out of the machine
+    .photoFrame::after {
+      animation: fadeShadow 2s linear forwards;
+    }
   }
 }
 
@@ -227,12 +232,36 @@
   inset: 0;
   z-index: 2;
   overflow: hidden;
-  border: 0.3rem solid vars.$white;
-  border-radius: 0.25rem;
+  //border: 0.3rem solid vars.$white;
+  //border-radius: 0.25rem;
   background: #222;
 
   img {
     object-fit: cover;
+  }
+
+  // the white border, drawn as an overlay instead of a real border
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 0.3rem solid vars.$white;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  // shadow fading down from the top, over the image and the border
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(0, 0, 0, 0) 40%
+    );
+    pointer-events: none;
+    z-index: 2;
   }
 }
 
@@ -322,11 +351,30 @@
   .photo {
     &[data-dispensing='true'] {
       animation-duration: 0.01ms;
+
+      .photoFrame::after {
+        animation-duration: 0.01ms;
+      }
     }
   }
 
   .photoLayer {
     transition-duration: 0.01ms;
     transition-delay: 0.01ms;
+  }
+}
+
+@keyframes fadeShadow {
+  0% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+
+  37% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
   }
 }
