@@ -156,6 +156,8 @@
   margin: 0;
   font-size: 4rem;
   font-weight: 400;
+  transform-origin: left center;
+  animation: statPop 100ms ease-out;
 
   &[data-box='projects'] {
     color: #1179c0;
@@ -167,6 +169,22 @@
 
   &[data-box='prizes'] {
     color: #e751a6;
+  }
+}
+
+@keyframes statPop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+
+  45% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
   }
 }
 
@@ -427,6 +445,10 @@
   .photoLayer {
     transition-duration: 0.01ms;
     transition-delay: 0.01ms;
+  }
+
+  .stat {
+    animation: none;
   }
 }
 

@@ -120,7 +120,7 @@ const VendingMachine = () => {
         </div>
         <div className={styles.statsContainer}>
           <p>Over the years we&apos;ve had...</p>
-          <p className={styles.stat} data-box={boxes[infoBox].name}>
+          <p key={infoBox} className={styles.stat} data-box={boxes[infoBox].name}>
             {boxes[infoBox].stat}
           </p>
           <p className={styles.statUnit}>{boxes[infoBox].statUnit}</p>
