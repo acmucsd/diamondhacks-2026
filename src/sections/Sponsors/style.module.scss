@@ -17,7 +17,7 @@
     width: calc(100% + 2 * vars.$side-padding);
     margin-left: calc(vars.$side-padding * -1);
     margin-top: -47.08vw;
-    margin-bottom: calc(-64.46vw + 2.5rem);
+    margin-bottom: calc(-19.02vw + 2.5rem);
     padding: 0;
     overflow: hidden;
     clip-path: none;
@@ -40,7 +40,7 @@
 
   @media screen and (min-width: (vars.$breakpoint-md + 1px)) {
     position: absolute;
-    top: 44%;
+    top: 58.34%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: calc(100% - 2 * vars.$side-padding);
@@ -211,6 +211,7 @@ $paper-overhang: calc(21.4vw - 2.5rem);
   margin-left: -10%;
   z-index: 2;
   pointer-events: none;
+  margin-bottom: -45.44%;
 
   @media screen and (max-width: vars.$breakpoint-md) {
     display: none;
@@ -227,7 +228,7 @@ $paper-overhang: calc(21.4vw - 2.5rem);
   pointer-events: none;
 
   @media screen and (min-width: (vars.$breakpoint-md + 1px)) {
-    top: 19.57%;
+    top: 25.95%;
     right: 0;
   }
 
@@ -246,7 +247,7 @@ $paper-overhang: calc(21.4vw - 2.5rem);
   pointer-events: none;
 
   @media screen and (min-width: (vars.$breakpoint-md + 1px)) {
-    top: 34.93%;
+    top: 46.31%;
     left: 0;
   }
 
