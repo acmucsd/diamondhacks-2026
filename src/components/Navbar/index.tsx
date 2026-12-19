@@ -129,7 +129,7 @@ export default function Navbar() {
             <Typography variant="body/large" className={styles.logoText}>
               <b className={styles.diamond}>DIAMOND</b>
               <br />
-              <span className={styles.hacks}>hacks 5.0</span>
+              <span className={styles.hacks}>hacks 4.0</span>
             </Typography>
           </div>
         </div>
