@@ -14,8 +14,6 @@ export default function Home() {
       <main className={styles.main}>
         <Hero />
         <Room1 />
-        <Room2 />
-        <Chatbot />
         <Room3 />
         <MeetTeam />
         <VendingMachine />
