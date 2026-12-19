@@ -3,6 +3,7 @@ import styles from './style.module.scss';
 import Link from 'next/link';
 import Image from 'next/image';
 import { BRONZE_SPONSORS, GOLD_SPONSORS, NORMAL_SPONSORS } from './sponsors';
+import LinkButton from '@/components/LinkButton';
 
 const PAPER = '/assets/graph-paper.svg';
 const PAPER_DOUBLE_TEAR = '/assets/graph-paper-double-tear.svg';
@@ -79,15 +80,8 @@ const Sponsors: React.FC = () => {
         <Typography variant="headline/light/small" className={styles.bottomText}>
           Interested in working with us? Reach out down below!
         </Typography>
-        <Link
-          href="mailto:hackathon@acmucsd.org"
-          className={styles.button}
-          data-variant="secondary"
-        >
-          <Typography variant="title/small" className={styles.buttonText}>
-            Sponsor DiamondHacks!
-          </Typography>
-        </Link>
+
+        <LinkButton href="mailto:hackathon@acmucsd.org">Sponsor Us</LinkButton>
       </div>
     </section>
   );
