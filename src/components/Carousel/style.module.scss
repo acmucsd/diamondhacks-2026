@@ -37,10 +37,10 @@ $imageWidth: 400px;
     bottom: 0;
     background: linear-gradient(
       90deg,
-      #696f78 0%,
-      rgba(0, 0, 0, 0) 20%,
-      rgba(0, 0, 0, 0) 80%,
-      #696f78 100%
+      #1f2129 vars.$side-padding,
+      rgba(31, 33, 41, 0) 20%,
+      rgba(31, 33, 41, 0) 80%,
+      #1f2129 calc(100% - vars.$side-padding)
     );
     z-index: 1;
   }
