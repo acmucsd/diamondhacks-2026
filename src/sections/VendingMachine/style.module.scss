@@ -217,12 +217,24 @@
   }
 
   &[data-dispensing='true'] {
-    animation: dispense 2s linear forwards;
+    animation: 
+      dispenseY 1s linear forwards,
+      dispenseX 1s linear forwards;
+
+    > .photoFrame {
+      animation: 
+        dispenseScale 1s linear forwards,
+        dispenseRotate 1s linear forwards,
+        dispenseBoxShadow 1s linear forwards;
+    }
+
     pointer-events: none;
+    
 
     // the shadow fades as the photo slides out of the machine
     .photoFrame::after {
-      animation: fadeShadow 2s linear forwards;
+      animation: 
+        fadeShadow 1s linear forwards,
     }
   }
 }
@@ -301,6 +313,7 @@
   }
 }
 
+/*
 @keyframes dispense {
   0% {
     transform: translate(0, 0) rotate(0deg);
@@ -333,6 +346,59 @@
 
   100% {
     transform: translate(-0.6rem, var(--drop-distance)) rotate(-180deg);
+  }
+}
+*/
+
+@keyframes dispenseScale {
+  0% {
+    transform: scale(1);
+    animation-timing-function: ease-in-out;
+  }
+
+  2% {
+    transform: scale(1.05);
+    animation-timing-function: ease-in-out;
+  }
+
+  10% {
+    transform: scale(1);
+  }
+}
+
+@keyframes dispenseY {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+
+  20% {
+    transform: translateY(-2rem);
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    transform: translateY(var(--drop-distance));
+  }
+}
+
+@keyframes dispenseX {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: -8rem 0;
+  }
+}
+
+@keyframes dispenseRotate {
+  from {
+    rotate: 0deg;
+  }
+
+  to {
+    rotate: -120deg;
   }
 }
 
@@ -376,5 +442,19 @@
 
   100% {
     opacity: 0;
+  }
+}
+
+@keyframes dispenseBoxShadow {
+  0% {
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+
+  20% {
+    box-shadow: 0 0.6rem 1.5rem rgba(0, 0, 0, 0.45);
+  }
+
+  100% {
+    box-shadow: 0 0.6rem 1.5rem rgba(0, 0, 0, 0.45);
   }
 }

@@ -160,7 +160,11 @@ const VendingMachine = () => {
                     setDispensingGroupIds(current => new Set(current).add(group.id));
                   }}
                   onAnimationEnd={event => {
-                    if (event.target !== event.currentTarget || !isDispensing) {
+                    if (
+                      event.target !== event.currentTarget ||
+                      event.animationName !== styles.dispenseX ||
+                      !isDispensing
+                    ) {
                       return;
                     }
 
