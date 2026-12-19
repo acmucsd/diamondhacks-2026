@@ -6,7 +6,9 @@
   gap: 2rem;
   justify-content: center;
   align-items: center;
-  padding: 8rem vars.$side-padding;
+  padding: 8rem vars.$side-padding 4rem;
+  padding-top: 16rem;
+
   position: relative;
 
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
@@ -21,6 +23,10 @@
   gap: 6.5rem;
   align-items: center;
   margin-bottom: 2rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 
   a {
     text-decoration: none;
