@@ -28,7 +28,7 @@ const Sponsors: React.FC = () => {
           {GOLD_SPONSORS.map(sponsor => (
             <Link href={sponsor.link} key={sponsor.name} target="_blank" rel="noopener noreferrer">
               <Image
-                src={`/sponsors/old2/${sponsor.logo}`}
+                src={`/sponsors/2027/${sponsor.logo}`}
                 alt={sponsor.name}
                 className={`${styles.sponsorLogo} ${styles.goldSponsorLogo} ${
                   styles[sponsor.name.toLowerCase().replace(/\s/g, '')]
@@ -43,7 +43,7 @@ const Sponsors: React.FC = () => {
           {BRONZE_SPONSORS.map(sponsor => (
             <Link href={sponsor.link} key={sponsor.name} target="_blank" rel="noopener noreferrer">
               <Image
-                src={`/sponsors/old2/${sponsor.logo}`}
+                src={`/sponsors/2027/${sponsor.logo}`}
                 alt={sponsor.name}
                 className={`${styles.sponsorLogo} ${styles.bronzeSponsorLogo} ${
                   styles[sponsor.name.toLowerCase().replace(/\s/g, '')]
@@ -54,21 +54,28 @@ const Sponsors: React.FC = () => {
             </Link>
           ))}
         </div>
-        <div className={styles.sponsorLogos}>
-          {NORMAL_SPONSORS.map(sponsor => (
-            <Link href={sponsor.link} key={sponsor.name} target="_blank" rel="noopener noreferrer">
-              <Image
-                src={`/sponsors/old2/${sponsor.logo}`}
-                alt={sponsor.name}
-                className={`${styles.sponsorLogo} ${
-                  styles[sponsor.name.toLowerCase().replace(/\s/g, '')]
-                }`}
-                width={200}
-                height={100}
-              />
-            </Link>
-          ))}
-        </div>
+        {NORMAL_SPONSORS.length > 0 && (
+          <div className={styles.sponsorLogos}>
+            {NORMAL_SPONSORS.map(sponsor => (
+              <Link
+                href={sponsor.link}
+                key={sponsor.name}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src={`/sponsors/2027/${sponsor.logo}`}
+                  alt={sponsor.name}
+                  className={`${styles.sponsorLogo} ${
+                    styles[sponsor.name.toLowerCase().replace(/\s/g, '')]
+                  }`}
+                  width={200}
+                  height={100}
+                />
+              </Link>
+            ))}
+          </div>
+        )}
         <Typography variant="headline/light/small" className={styles.bottomText}>
           Interested in working with us? Reach out down below!
         </Typography>

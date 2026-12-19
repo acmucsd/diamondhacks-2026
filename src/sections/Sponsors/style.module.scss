@@ -86,13 +86,6 @@
   }
 }
 
-.lovable {
-  height: clamp(25px, 1.85vw, 58px);
-  @media screen and (max-width: vars.$breakpoint-lg) {
-    height: 12.5px;
-  }
-}
-
 a:has(.ucsdcse) {
   display: block;
   width: 100%;
