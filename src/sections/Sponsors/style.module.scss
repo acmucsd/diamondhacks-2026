@@ -264,7 +264,7 @@ $paper-overhang: calc(21.4vw - 2.5rem);
 
   @media (hover: hover) {
     &:hover {
-      transform: rotate(-1deg) scale(1.04);
+      transform: rotate(1deg) scale(1.04);
     }
   }
 }
