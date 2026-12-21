@@ -19,7 +19,7 @@
     margin-top: -47.08vw;
     margin-bottom: calc(-19.02vw + 2.5rem);
     padding: 0;
-    overflow: hidden;
+    overflow: clip;
     clip-path: none;
     pointer-events: none;
   }

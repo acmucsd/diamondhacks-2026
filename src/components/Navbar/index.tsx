@@ -19,7 +19,7 @@ interface LinkMetadata {
 const links: LinkMetadata[] = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/#about' },
-  { name: 'Projects', href: '/#projects' },
+  // { name: 'Projects', href: '/#projects' },
   { name: 'FAQ', href: '/#faq' },
   { name: 'Team', href: '/#team' },
   { name: 'Sponsors', href: '/#sponsors' },
