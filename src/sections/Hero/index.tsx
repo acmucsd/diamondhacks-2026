@@ -20,14 +20,11 @@ const Hero = () => {
   const revealed = phase === 'revealed';
 
   useEffect(() => {
-    const root = document.documentElement;
     const previousRestoration = history.scrollRestoration;
     history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-    root.style.overflow = 'hidden';
+    window.scrollTo({ top: 0, behavior: 'instant' });
 
     const unlock = () => {
-      root.style.overflow = '';
       history.scrollRestoration = previousRestoration;
     };
 
@@ -57,7 +54,11 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className={styles.container} ref={sectionRef}>
+    <section
+      className={styles.container}
+      ref={sectionRef}
+      data-intro-lock={revealed ? undefined : ''}
+    >
       <img
         src="/assets/graph-paper.svg"
         alt=""
