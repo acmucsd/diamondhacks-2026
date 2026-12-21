@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import styles from './style.module.scss';
+import LinkButton from '@/components/LinkButton';
 
 const revealImages = [
   { src: '/assets/computer-guy.svg', alt: 'Computer guy mascot', className: styles.computerGuy, delay: '0.4s' },
@@ -79,8 +80,14 @@ const Hero = () => {
         <p className={styles.date}>April 3–4  2027</p>
       </div>
       <div className={`${styles.buttons} ${revealed ? styles.fadeIn : styles.hiddenButtons}`}>
-        <a href="https://forms.gle/h8apzbJacRi8caTx9" target="_blank" rel="noopener noreferrer" className={styles.button}>Interest Form</a>
-        <a href="mailto:hackathon@acmucsd.org" className={styles.button}>Sponsor Us</a>
+        <LinkButton
+          href="https://forms.gle/h8apzbJacRi8caTx9"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Interest Form
+        </LinkButton>
+        <LinkButton href="mailto:hackathon@acmucsd.org">Sponsor Us</LinkButton>
       </div>
       <div className={`${styles.overlayTop} ${opened ? styles.slideUp : ''}`} />
       <div className={`${styles.overlayMiddle} ${started ? styles.tearAway : ''}`} />

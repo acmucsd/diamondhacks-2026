@@ -1,0 +1,55 @@
+@use '../../styles/vars.scss' as vars;
+
+.button {
+  position: relative;
+  display: inline-block;
+  padding: clamp(4px, 0.8vw, 10px) 0;
+  min-width: clamp(120px, 16vw, 250px);
+  text-align: center;
+  background-color: #ffcb00;
+  border-radius: 5px;
+  border: clamp(3px, 0.4vw, 6px) solid #fff;
+  box-shadow: 0 0.9px 2.69px rgba(0, 0, 0, 0.4);
+  transform: rotate(-0.2deg);
+  font-family: var(--font-londrina-solid);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.8vw, 2rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #000;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  @media screen and (max-width: vars.$breakpoint-sm) {
+    min-width: 80px;
+    font-size: 0.75rem;
+    padding: 4px 0;
+    border: 2px solid #fff;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/assets/button-graph.webp');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.6;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: #ffd933;
+      transform: rotate(1deg) scale(1.04);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+  }
+}

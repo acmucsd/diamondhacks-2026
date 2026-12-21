@@ -19,7 +19,7 @@
     margin-top: -47.08vw;
     margin-bottom: calc(-19.02vw + 2.5rem);
     padding: 0;
-    overflow: hidden;
+    overflow: clip;
     clip-path: none;
     pointer-events: none;
   }
@@ -253,5 +253,18 @@ $paper-overhang: calc(21.4vw - 2.5rem);
 
   @media screen and (max-width: vars.$breakpoint-md) {
     left: calc(-1 * vars.$side-padding-mobile);
+  }
+}
+
+.sponsorLogo,
+.goldSponsorLogo,
+.ucsdcse,
+.bronzeSponsorLogo {
+  transition: transform 0.15s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: rotate(1deg) scale(1.04);
+    }
   }
 }

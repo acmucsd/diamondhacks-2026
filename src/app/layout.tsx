@@ -35,7 +35,7 @@ const lovedByTheKing = Loved_by_the_King({
 // });
 
 export const metadata: Metadata = {
-  title: 'DiamondHacks 2026',
+  title: 'DiamondHacks 2027',
   description: "ACM at UCSD's annual hackathon",
 };
 

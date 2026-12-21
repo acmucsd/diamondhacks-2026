@@ -19,7 +19,7 @@ interface LinkMetadata {
 const links: LinkMetadata[] = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/#about' },
-  { name: 'Projects', href: '/#projects' },
+  // { name: 'Projects', href: '/#projects' },
   { name: 'FAQ', href: '/#faq' },
   { name: 'Team', href: '/#team' },
   { name: 'Sponsors', href: '/#sponsors' },
@@ -129,7 +129,7 @@ export default function Navbar() {
             <Typography variant="body/large" className={styles.logoText}>
               <b className={styles.diamond}>DIAMOND</b>
               <br />
-              <span className={styles.hacks}>hacks 5.0</span>
+              <span className={styles.hacks}>hacks 4.0</span>
             </Typography>
           </div>
         </div>

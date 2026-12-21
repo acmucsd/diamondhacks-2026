@@ -3,13 +3,14 @@ import styles from './style.module.scss';
 import Link from 'next/link';
 import Image from 'next/image';
 import { BRONZE_SPONSORS, GOLD_SPONSORS, NORMAL_SPONSORS } from './sponsors';
+import LinkButton from '@/components/LinkButton';
 
 const PAPER = '/assets/graph-paper.svg';
 const PAPER_DOUBLE_TEAR = '/assets/graph-paper-double-tear.svg';
 
 const Sponsors: React.FC = () => {
   return (
-    <section className={styles.container} id="sponsors">
+    <section className={styles.container}>
       <img src={PAPER} alt="" className={`${styles.paper} ${styles.paperTop}`} />
       <div className={styles.paperMiddle}>
         {Array.from({ length: 6 }, (_, i) => (
@@ -21,7 +22,7 @@ const Sponsors: React.FC = () => {
       <img src="/assets/winner-guy.svg" alt="" className={styles.winnerGuy} />
       <img src="/assets/redbull-guy.svg" alt="" className={styles.redbullGuy} />
       <div className={styles.content}>
-        <Typography variant="display/heavy/small" className={styles.title}>
+        <Typography variant="display/heavy/small" className={styles.title} id="sponsors">
           Thank you to our sponsors
         </Typography>
         <div className={styles.sponsorLogos}>
@@ -35,6 +36,7 @@ const Sponsors: React.FC = () => {
                 }`}
                 width={200}
                 height={100}
+                loading="eager"
               />
             </Link>
           ))}
@@ -50,6 +52,7 @@ const Sponsors: React.FC = () => {
                 }`}
                 width={200}
                 height={100}
+                loading="eager"
               />
             </Link>
           ))}
@@ -71,6 +74,7 @@ const Sponsors: React.FC = () => {
                   }`}
                   width={200}
                   height={100}
+                  loading="eager"
                 />
               </Link>
             ))}
@@ -79,15 +83,8 @@ const Sponsors: React.FC = () => {
         <Typography variant="headline/light/small" className={styles.bottomText}>
           Interested in working with us? Reach out down below!
         </Typography>
-        <Link
-          href="mailto:hackathon@acmucsd.org"
-          className={styles.button}
-          data-variant="secondary"
-        >
-          <Typography variant="title/small" className={styles.buttonText}>
-            Sponsor DiamondHacks!
-          </Typography>
-        </Link>
+
+        <LinkButton href="mailto:hackathon@acmucsd.org">Sponsor Us</LinkButton>
       </div>
     </section>
   );
