@@ -5,10 +5,10 @@ import ImagePicker from '../ImagePicker';
 
 const AboutDescription: React.FC = () => {
   const images: string[] = [
-    '/assets/hackathon1.png',
-    '/assets/hackathon2.png',
-    '/assets/hackathon3.png',
-    '/assets/hackathon4.png',
+    '/assets/hackathon1.jpg',
+    '/assets/hackathon2.jpg',
+    '/assets/hackathon3.jpg',
+    '/assets/hackathon4.jpg',
   ];
 
   return (

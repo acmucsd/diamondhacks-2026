@@ -67,7 +67,7 @@ const MeetTeam = () => {
     async function fetchBoard() {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/board?team=hackathon&team=development',
+          'https://acmucsd.com/api/board?team=hackathon&team=development',
           { next: { revalidate: 3600 } }
         );
 

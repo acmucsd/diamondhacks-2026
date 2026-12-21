@@ -57,6 +57,7 @@ const Room3: React.FC = () => {
                   src={`/assets/faq-card-${i + 1}.svg`}
                   alt={q.question}
                   fill
+                  loading="eager"
                   draggable={false}
                 />
               </div>
@@ -65,6 +66,7 @@ const Room3: React.FC = () => {
                   src={`/assets/faq-card-back-${i + 1}.svg`}
                   alt="Card back"
                   fill
+                  loading="eager"
                   draggable={false}
                 />
                 <div className={styles.cardAnswer}>

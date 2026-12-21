@@ -46,10 +46,10 @@ type PhotoGroup = {
 };
 
 const photos: Photo[] = [
-  { id: 'hackathon1', src: '/assets/hackathon1.png' },
-  { id: 'hackathon2', src: '/assets/hackathon2.png' },
-  { id: 'hackathon3', src: '/assets/hackathon3.png' },
-  { id: 'hackathon4', src: '/assets/hackathon4.png' },
+  { id: 'hackathon1', src: '/assets/hackathon1.jpg' },
+  { id: 'hackathon2', src: '/assets/hackathon2.jpg' },
+  { id: 'hackathon3', src: '/assets/hackathon3.jpg' },
+  { id: 'hackathon4', src: '/assets/hackathon4.jpg' },
 ];
 
 const initialPhotoGroups: PhotoGroup[] = photos.slice(0, 3).map((photo, index) => ({
@@ -144,7 +144,7 @@ const VendingMachine = () => {
                     data-advancing={isDispensing}
                     aria-hidden="true"
                   >
-                    <Image src={layerPhoto.src} alt="" fill />
+                    <Image src={layerPhoto.src} alt="" fill sizes="200px" loading="eager" />
                   </span>
                 ))}
                 <button
@@ -192,6 +192,8 @@ const VendingMachine = () => {
                       src={photo.src}
                       alt={`Hackathon photo ${photo.id.replace('hackathon', '')}`}
                       fill
+                      sizes="200px"
+                      loading="eager"
                     />
                   </span>
                 </button>
