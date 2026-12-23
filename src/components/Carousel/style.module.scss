@@ -1,6 +1,6 @@
 @use '../../styles/vars.scss' as vars;
 
-$imageWidth: 184px;
+$imageWidth: 400px;
 .container {
   position: relative;
   overflow: hidden;
@@ -10,9 +10,9 @@ $imageWidth: 184px;
   .carousel {
     display: flex;
     width: 100%;
-    height: 150px;
+    height: 270px;
     gap: 1.25rem;
-    animation: slide 60s linear infinite;
+    will-change: transform;
 
     .image {
       position: relative;
@@ -28,10 +28,6 @@ $imageWidth: 184px;
     }
   }
 
-  &:hover .carousel {
-    animation-play-state: paused;
-  }
-
   &::before {
     content: '';
     position: absolute;
@@ -41,20 +37,11 @@ $imageWidth: 184px;
     bottom: 0;
     background: linear-gradient(
       90deg,
-      #696f78 0%,
-      rgba(0, 0, 0, 0) 20%,
-      rgba(0, 0, 0, 0) 80%,
-      #696f78 100%
+      #1f2129 vars.$side-padding,
+      rgba(31, 33, 41, 0) 20%,
+      rgba(31, 33, 41, 0) 80%,
+      #1f2129 calc(100% - vars.$side-padding)
     );
     z-index: 1;
-  }
-}
-
-@keyframes slide {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(-#{$imageWidth} * 4 - 1.25rem * 4));
   }
 }
